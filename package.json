@@ -1,0 +1,31 @@
+{
+	"name": "timeline-block",
+	"version": "1.0.0",
+	"description": "A native Gutenberg timeline block with nested Timeline Item blocks.",
+	"author": "Habtamu Endalamaw",
+	"license": "GPL-2.0-or-later",
+	"main": "build/timeline/index.js",
+	"files": [
+		"build",
+		"timeline-block.php",
+		"readme.txt"
+	],
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"format": "wp-scripts format",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"lint": "npm run lint:js && npm run lint:css",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "^20.3.1",
+		"@wordpress/blocks": "^17.4.1",
+		"@wordpress/components": "^45.2.1",
+		"@wordpress/i18n": "^7.4.1"
+	}
+}
