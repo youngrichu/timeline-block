@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "youngrichu/timeline-item",
+	"version": "1.0.0",
+	"title": "Timeline Item",
+	"category": "design",
+	"icon": "marker",
+	"description": "One event in a Timeline: a date or label plus any content you like.",
+	"parent": [ "youngrichu/timeline" ],
+	"textdomain": "timeline-block",
+	"attributes": {
+		"date": {
+			"type": "string",
+			"default": ""
+		},
+		"isHighlighted": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"usesContext": [ "youngrichu/timeline/markerStyle" ],
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
