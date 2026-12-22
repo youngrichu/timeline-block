@@ -3,18 +3,14 @@
  */
 
 /**
- * Class names for the Timeline wrapper.
+ * Class name for the Timeline wrapper.
  *
- * @param {Object} attributes             Block attributes.
- * @param {string} attributes.layout      Layout: 'alternate' or 'single'.
- * @param {string} attributes.markerStyle Marker style: 'dot' or 'ring'.
- * @return {string} Space separated class names.
+ * @param {Object} attributes        Block attributes.
+ * @param {string} attributes.layout Layout: 'alternate' or 'single'.
+ * @return {string} Class name.
  */
-export function getTimelineClassNames( { layout, markerStyle } ) {
-	return [
-		`has-${ layout || 'alternate' }-layout`,
-		`has-marker-${ markerStyle || 'dot' }`,
-	].join( ' ' );
+export function getTimelineClassNames( { layout } ) {
+	return `has-${ layout || 'alternate' }-layout`;
 }
 
 /**

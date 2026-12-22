@@ -29,11 +29,17 @@ const TEMPLATE = [
 	],
 ];
 
-export default function Edit( { attributes, setAttributes } ) {
+export default function Edit( { attributes, setAttributes, context } ) {
 	const { date, isHighlighted } = attributes;
+	const markerStyle = context[ 'youngrichu/timeline/markerStyle' ] || 'dot';
 
 	const blockProps = useBlockProps( {
-		className: isHighlighted ? 'is-highlighted' : undefined,
+		className: [
+			`has-marker-${ markerStyle }`,
+			isHighlighted && 'is-highlighted',
+		]
+			.filter( Boolean )
+			.join( ' ' ),
 	} );
 
 	const innerBlocksProps = useInnerBlocksProps(

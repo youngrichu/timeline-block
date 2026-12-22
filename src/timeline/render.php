@@ -16,7 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $timeline_layout = isset( $attributes['layout'] ) && 'single' === $attributes['layout'] ? 'single' : 'alternate';
-$timeline_marker = isset( $attributes['markerStyle'] ) && 'ring' === $attributes['markerStyle'] ? 'ring' : 'dot';
 $timeline_reveal = ! isset( $attributes['revealOnScroll'] ) || (bool) $attributes['revealOnScroll'];
 
 $timeline_styles = array();
@@ -32,7 +31,7 @@ if ( $timeline_marker_color ) {
 }
 
 $timeline_wrapper = array(
-	'class' => 'has-' . $timeline_layout . '-layout has-marker-' . $timeline_marker,
+	'class' => 'has-' . $timeline_layout . '-layout',
 );
 
 if ( $timeline_styles ) {
