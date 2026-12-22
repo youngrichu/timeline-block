@@ -1,0 +1,154 @@
+/**
+ * Front-end and editor styles for the Timeline block.
+ *
+ * Colours and sizes are CSS custom properties so themes and the block
+ * settings can override them without extra selectors.
+ */
+
+.wp-block-youngrichu-timeline {
+	--tb-line-color: #d0d5dd;
+	--tb-marker-color: #1f3a5f;
+	--tb-surface-color: var(--wp--preset--color--base, #fff);
+	--tb-line-width: 0.125rem;
+	--tb-marker-size: 1rem;
+	--tb-item-gap: clamp(1.5rem, 3vw, 2.5rem);
+	--tb-content-offset: 1.5rem;
+	// Room so enlarged or highlighted markers never clip at the edge.
+	--tb-edge: 0.625rem;
+
+	box-sizing: border-box;
+
+	.tb-timeline__list {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--tb-item-gap);
+		margin: 0;
+		padding: 0 0 0 var(--tb-edge);
+		list-style: none;
+
+		// The vertical line.
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: calc(var(--tb-edge) + (var(--tb-marker-size) - var(--tb-line-width)) / 2);
+			width: var(--tb-line-width);
+			background: var(--tb-line-color);
+		}
+	}
+}
+
+.wp-block-youngrichu-timeline-item {
+	position: relative;
+	margin: 0;
+	padding-left: calc(var(--tb-marker-size) + var(--tb-content-offset));
+	box-sizing: border-box;
+
+	.tb-timeline-item__marker {
+		position: absolute;
+		top: 0.3em;
+		left: 0;
+		width: var(--tb-marker-size);
+		height: var(--tb-marker-size);
+		border-radius: 50%;
+		background: var(--tb-marker-color);
+		box-shadow: 0 0 0 0.25rem var(--tb-surface-color);
+		box-sizing: border-box;
+	}
+
+	.tb-timeline-item__date {
+		margin: 0 0 0.5rem;
+		color: var(--tb-marker-color);
+		font-size: 0.875em;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.tb-timeline-item__content {
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&.is-highlighted .tb-timeline-item__marker {
+		transform: scale(1.3);
+		box-shadow:
+			0 0 0 0.25rem var(--tb-surface-color),
+			0 0 0 0.4rem var(--tb-marker-color);
+	}
+}
+
+// Ring markers.
+.wp-block-youngrichu-timeline.has-marker-ring .tb-timeline-item__marker {
+	background: var(--tb-surface-color);
+	border: 0.1875rem solid var(--tb-marker-color);
+}
+
+// Alternating layout from tablet width up. Smaller screens keep one column.
+@media (min-width: 48em) {
+
+	.wp-block-youngrichu-timeline.has-alternate-layout {
+
+		.tb-timeline__list {
+			padding-left: 0;
+
+			&::before {
+				left: calc(50% - var(--tb-line-width) / 2);
+			}
+		}
+
+		.wp-block-youngrichu-timeline-item {
+			width: 50%;
+			padding-left: 0;
+			padding-right: calc(var(--tb-marker-size) / 2 + var(--tb-content-offset));
+
+			.tb-timeline-item__marker {
+				left: auto;
+				right: calc(var(--tb-marker-size) / -2);
+			}
+
+			&:nth-child(even) {
+				margin-left: 50%;
+				padding-right: 0;
+				padding-left: calc(var(--tb-marker-size) / 2 + var(--tb-content-offset));
+
+				.tb-timeline-item__marker {
+					right: auto;
+					left: calc(var(--tb-marker-size) / -2);
+				}
+			}
+		}
+	}
+}
+
+// Reveal-on-scroll. The hidden state only applies once view.js
+// adds .has-reveal, so content stays visible without JavaScript.
+.wp-block-youngrichu-timeline.has-reveal .wp-block-youngrichu-timeline-item {
+	opacity: 0;
+	transform: translateY(1rem);
+	transition:
+		opacity 0.5s ease,
+		transform 0.5s ease;
+
+	&.is-revealed {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-youngrichu-timeline.has-reveal .wp-block-youngrichu-timeline-item {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

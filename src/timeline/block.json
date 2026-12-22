@@ -1,0 +1,96 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "youngrichu/timeline",
+	"version": "1.0.0",
+	"title": "Timeline",
+	"category": "design",
+	"icon": "backup",
+	"description": "A vertical timeline of events. Add, remove and reorder Timeline Items inside it.",
+	"keywords": [ "timeline", "history", "milestones", "roadmap" ],
+	"textdomain": "timeline-block",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [ "alternate", "single" ],
+			"default": "alternate"
+		},
+		"markerStyle": {
+			"type": "string",
+			"enum": [ "dot", "ring" ],
+			"default": "dot"
+		},
+		"revealOnScroll": {
+			"type": "boolean",
+			"default": true
+		},
+		"lineColor": {
+			"type": "string"
+		},
+		"markerColor": {
+			"type": "string"
+		}
+	},
+	"providesContext": {
+		"youngrichu/timeline/markerStyle": "markerStyle"
+	},
+	"supports": {
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"layout": "alternate"
+		},
+		"innerBlocks": [
+			{
+				"name": "youngrichu/timeline-item",
+				"attributes": { "date": "2024" },
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": { "level": 3, "content": "Project kickoff" }
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": { "content": "Scope agreed and the first designs shared." }
+					}
+				]
+			},
+			{
+				"name": "youngrichu/timeline-item",
+				"attributes": { "date": "2025" },
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": { "level": 3, "content": "Launch" }
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": { "content": "The new site goes live." }
+					}
+				]
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
